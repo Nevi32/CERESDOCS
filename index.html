@@ -20,6 +20,7 @@
             --dark-slate: #3A4F5F;
             --accent: #7A9AB8;
             --text-dark: #2C3E50;
+            --light-blue: #E8EFF5;
         }
 
         body {
@@ -31,21 +32,22 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 40px;
         }
 
         /* Header */
         header {
-            background: rgba(250, 249, 246, 0.95);
+            background: rgba(250, 249, 246, 0.98);
             backdrop-filter: blur(10px);
-            padding: 20px 0;
+            padding: 25px 0;
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.06);
+            border-bottom: 1px solid rgba(91, 124, 153, 0.1);
         }
 
         nav {
@@ -57,25 +59,26 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
         }
 
         .logo {
-            height: 50px;
+            height: 60px;
             width: auto;
             animation: fadeInLeft 1s ease;
+            filter: drop-shadow(0 2px 8px rgba(91, 124, 153, 0.2));
         }
 
         .logo-text {
-            font-size: 32px;
+            font-size: 38px;
             font-weight: 700;
             color: var(--slate-blue);
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
         .nav-links {
             display: flex;
-            gap: 40px;
+            gap: 45px;
             list-style: none;
         }
 
@@ -83,8 +86,10 @@
             color: var(--dark-slate);
             text-decoration: none;
             font-weight: 500;
+            font-size: 15px;
             transition: color 0.3s;
             position: relative;
+            padding: 5px 0;
         }
 
         .nav-links a:hover {
@@ -96,7 +101,7 @@
             position: absolute;
             width: 0;
             height: 2px;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             background: var(--slate-blue);
             transition: width 0.3s;
@@ -111,58 +116,99 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding-top: 100px;
+            padding-top: 120px;
             position: relative;
             overflow: hidden;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-blue) 100%);
         }
 
         .hero::before {
             content: '';
             position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(91, 124, 153, 0.15) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: pulse 10s infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(91, 124, 153, 0.1) 0%, transparent 70%);
-            top: -200px;
-            right: -200px;
-            animation: pulse 8s infinite;
+            background: radial-gradient(circle, rgba(122, 154, 184, 0.1) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: pulse 12s infinite 2s;
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
             animation: fadeInUp 1s ease;
+            max-width: 900px;
         }
 
         .hero h1 {
-            font-size: 64px;
+            font-size: 76px;
             font-weight: 700;
             color: var(--dark-slate);
-            margin-bottom: 20px;
-            line-height: 1.2;
+            margin-bottom: 25px;
+            line-height: 1.1;
         }
 
         .hero .subtitle {
-            font-size: 24px;
+            font-size: 28px;
             color: var(--slate-blue);
-            margin-bottom: 30px;
+            margin-bottom: 35px;
             font-weight: 400;
         }
 
         .hero p {
-            font-size: 18px;
+            font-size: 20px;
             color: var(--text-dark);
-            max-width: 700px;
-            margin-bottom: 40px;
-            opacity: 0.8;
+            max-width: 750px;
+            margin-bottom: 45px;
+            opacity: 0.85;
+            line-height: 1.7;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
         }
 
         .cta-button {
             background: var(--slate-blue);
             color: white;
-            padding: 18px 45px;
+            padding: 20px 50px;
             border: none;
             border-radius: 50px;
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(91, 124, 153, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--dark-slate);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(91, 124, 153, 0.4);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--slate-blue);
+            padding: 20px 50px;
+            border: 2px solid var(--slate-blue);
+            border-radius: 50px;
+            font-size: 17px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
@@ -170,51 +216,84 @@
             text-decoration: none;
         }
 
-        .cta-button:hover {
-            background: var(--dark-slate);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(91, 124, 153, 0.3);
+        .cta-secondary:hover {
+            background: var(--slate-blue);
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 80px 0;
+            border-top: 1px solid rgba(91, 124, 153, 0.1);
+            border-bottom: 1px solid rgba(91, 124, 153, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--slate-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            color: var(--text-dark);
+            opacity: 0.7;
         }
 
         /* Section Styling */
         section {
-            padding: 100px 0;
+            padding: 120px 0;
         }
 
         .section-title {
-            font-size: 48px;
+            font-size: 56px;
             font-weight: 700;
             color: var(--dark-slate);
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-align: center;
         }
 
         .section-subtitle {
-            font-size: 18px;
+            font-size: 20px;
             color: var(--slate-blue);
             text-align: center;
-            margin-bottom: 60px;
-            max-width: 700px;
+            margin-bottom: 80px;
+            max-width: 800px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.6;
         }
 
         /* Services Grid */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 40px;
-            margin-top: 60px;
+            margin-top: 80px;
         }
 
         .service-card {
             background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
-            transition: all 0.3s;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            border: 1px solid rgba(91, 124, 153, 0.1);
         }
 
         .service-card::before {
@@ -223,15 +302,15 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
+            height: 5px;
             background: linear-gradient(90deg, var(--slate-blue), var(--accent));
             transform: scaleX(0);
-            transition: transform 0.3s;
+            transition: transform 0.4s;
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 50px rgba(91, 124, 153, 0.2);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(91, 124, 153, 0.15);
         }
 
         .service-card:hover::before {
@@ -239,15 +318,15 @@
         }
 
         .service-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
+            font-size: 56px;
+            margin-bottom: 25px;
             display: block;
         }
 
         .service-card h3 {
-            font-size: 24px;
+            font-size: 26px;
             color: var(--dark-slate);
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             font-weight: 600;
         }
 
@@ -255,157 +334,270 @@
             color: var(--text-dark);
             opacity: 0.8;
             line-height: 1.8;
+            font-size: 16px;
         }
 
-        /* Process Flow */
-        .process-flow {
-            background: white;
-            padding: 80px 0;
+        /* Flowchart Section */
+        .flowchart-section {
+            background: linear-gradient(135deg, var(--dark-slate) 0%, var(--slate-blue) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
         }
 
-        .flow-diagram {
-            max-width: 1000px;
-            margin: 60px auto;
+        .flowchart-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .flowchart-section .section-title {
+            color: white;
+        }
+
+        .flowchart-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .flowchart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
             position: relative;
         }
 
-        .flow-step {
+        .flow-row {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            margin-bottom: 40px;
-            opacity: 0;
-            animation: fadeInLeft 0.6s ease forwards;
+            margin-bottom: 80px;
+            position: relative;
         }
 
-        .flow-step:nth-child(even) {
-            flex-direction: row-reverse;
-            animation: fadeInRight 0.6s ease forwards;
-        }
-
-        .flow-step:nth-child(1) { animation-delay: 0.1s; }
-        .flow-step:nth-child(2) { animation-delay: 0.2s; }
-        .flow-step:nth-child(3) { animation-delay: 0.3s; }
-        .flow-step:nth-child(4) { animation-delay: 0.4s; }
-        .flow-step:nth-child(5) { animation-delay: 0.5s; }
-        .flow-step:nth-child(6) { animation-delay: 0.6s; }
-
-        .flow-number {
-            min-width: 80px;
-            height: 80px;
-            background: var(--slate-blue);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            font-weight: 700;
-            margin: 0 30px;
-        }
-
-        .flow-content {
-            flex: 1;
-            background: var(--cream);
-            padding: 30px;
-            border-radius: 15px;
-            border-left: 4px solid var(--slate-blue);
-        }
-
-        .flow-step:nth-child(even) .flow-content {
-            border-left: none;
-            border-right: 4px solid var(--slate-blue);
-        }
-
-        .flow-content h3 {
-            color: var(--dark-slate);
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .flow-content p {
-            color: var(--text-dark);
-            opacity: 0.8;
-        }
-
-        /* Tech Stack */
-        .tech-section {
-            background: var(--dark-slate);
-            color: white;
-            text-align: center;
-        }
-
-        .tech-section .section-title {
-            color: white;
-        }
-
-        .tech-section .section-subtitle {
-            color: var(--accent);
-        }
-
-        .tech-icons {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            flex-wrap: wrap;
-            margin-top: 60px;
-        }
-
-        .tech-item {
-            text-align: center;
+        .flow-box {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            width: 280px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            animation: fadeInUp 0.8s ease;
             transition: transform 0.3s;
         }
 
-        .tech-item:hover {
-            transform: scale(1.1);
+        .flow-box:hover {
+            transform: translateY(-8px);
         }
 
-        .tech-item-icon {
-            font-size: 64px;
+        .flow-box-icon {
+            font-size: 48px;
             margin-bottom: 15px;
             display: block;
         }
 
+        .flow-box h3 {
+            color: var(--dark-slate);
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .flow-box p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .flow-arrow {
+            font-size: 48px;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .flow-center {
+            text-align: center;
+            margin: 80px 0;
+        }
+
+        .flow-center-box {
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            display: inline-block;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        .flow-center-box h3 {
+            color: var(--dark-slate);
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .flow-center-box p {
+            color: var(--slate-blue);
+            font-size: 18px;
+        }
+
+        /* Tech Stack */
+        .tech-section {
+            background: white;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--cream);
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(91, 124, 153, 0.1);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(91, 124, 153, 0.15);
+        }
+
+        .tech-item-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .tech-item h4 {
+            color: var(--dark-slate);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
         .tech-item p {
-            color: var(--accent);
-            font-weight: 500;
+            color: var(--text-dark);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Value Proposition */
+        .value-section {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--cream) 100%);
+            text-align: center;
+        }
+
+        .value-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .value-card:hover {
+            transform: scale(1.05);
+        }
+
+        .value-icon {
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .value-card h3 {
+            color: var(--dark-slate);
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .value-card p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--dark-slate);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         /* Footer */
         footer {
             background: var(--dark-slate);
             color: white;
-            padding: 60px 0 30px;
+            padding: 80px 0 40px;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            margin-bottom: 50px;
         }
 
         .footer-section h3 {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             color: var(--accent);
+            font-size: 22px;
         }
 
         .footer-section p {
-            line-height: 1.8;
+            line-height: 1.9;
             opacity: 0.8;
+            font-size: 15px;
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.15);
             color: var(--accent);
+        }
+
+        .footer-bottom p {
+            margin-bottom: 10px;
         }
 
         /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -416,18 +608,7 @@
         @keyframes fadeInLeft {
             from {
                 opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
+                transform: translateX(-40px);
             }
             to {
                 opacity: 1;
@@ -441,36 +622,63 @@
                 opacity: 0.3;
             }
             50% {
-                transform: scale(1.1);
-                opacity: 0.5;
+                transform: scale(1.15);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            }
+            50% {
+                box-shadow: 0 15px 60px rgba(91, 124, 153, 0.4);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
             }
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 968px) {
             .hero h1 {
-                font-size: 42px;
+                font-size: 52px;
             }
 
             .hero .subtitle {
-                font-size: 18px;
+                font-size: 22px;
             }
 
             .section-title {
-                font-size: 36px;
+                font-size: 42px;
             }
 
             .nav-links {
                 display: none;
             }
 
-            .flow-step,
-            .flow-step:nth-child(even) {
+            .flow-row {
                 flex-direction: column;
+                gap: 30px;
             }
 
-            .flow-number {
-                margin: 0 0 20px 0;
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cta-button, .cta-secondary {
+                text-align: center;
             }
         }
     </style>
@@ -485,7 +693,7 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#process">Process</a></li>
+                <li><a href="#flowchart">How It Works</a></li>
                 <li><a href="#technology">Technology</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -495,30 +703,56 @@
     <section id="home" class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Bridging Finance<br>& Livestock Value Chains</h1>
+                <h1>Bridging Finance & Livestock Value Chains</h1>
                 <p class="subtitle">Data-Driven Analytics for Agricultural Finance</p>
-                <p>CERES connects financial institutions with livestock farmers through comprehensive data analytics, risk assessment, and asset valuation. We provide actionable insights that transform agricultural financing.</p>
-                <a href="#contact" class="cta-button">Get Started</a>
+                <p>CERES connects financial institutions with livestock farmers through comprehensive data analytics, risk assessment, and asset valuation. We provide actionable insights that transform agricultural financing from application to monitoring.</p>
+                <div class="cta-group">
+                    <a href="#contact" class="cta-button">Get Started</a>
+                    <a href="#flowchart" class="cta-secondary">See How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">360°</div>
+                    <div class="stat-label">Complete Value Chain Coverage</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Core Service Dimensions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">Real-Time</div>
+                    <div class="stat-label">Continuous Asset Monitoring</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Tech-Ready Infrastructure</div>
+                </div>
             </div>
         </div>
     </section>
 
     <section id="services">
         <div class="container">
-            <h2 class="section-title">What We Do</h2>
-            <p class="section-subtitle">Comprehensive livestock finance analytics covering every aspect of the value chain</p>
+            <h2 class="section-title">Comprehensive Services</h2>
+            <p class="section-subtitle">End-to-end livestock finance analytics covering every dimension of the agricultural value chain</p>
             
             <div class="services-grid">
                 <div class="service-card">
                     <span class="service-icon">👥</span>
                     <h3>KYC Data Collection</h3>
-                    <p>Comprehensive farmer profiling including financial statements, M-Pesa transactions, banking history, income status, IDs, and CRB status to build complete client profiles.</p>
+                    <p>Comprehensive farmer profiling including financial statements, M-Pesa transactions, banking history, income status, IDs, and CRB status to build complete client profiles for risk assessment.</p>
                 </div>
 
                 <div class="service-card">
                     <span class="service-icon">🐄</span>
                     <h3>KYL - Know Your Livestock</h3>
-                    <p>Detailed livestock profiling with unique ID tagging, health assessments, lab testing, disease susceptibility predictions using WHIS database, and continuous monitoring.</p>
+                    <p>Detailed livestock profiling with unique ID tagging, health assessments, lab testing, disease susceptibility predictions using WHIS database, and continuous health monitoring.</p>
                 </div>
 
                 <div class="service-card">
@@ -530,76 +764,140 @@
                 <div class="service-card">
                     <span class="service-icon">💰</span>
                     <h3>Asset Valuation</h3>
-                    <p>Precise livestock and farm asset valuation based on health status, market conditions, risk factors, and comprehensive data analysis from our extensive datasets.</p>
+                    <p>Precise livestock and farm asset valuation based on health status, market conditions, risk factors, and comprehensive data analysis from extensive agricultural datasets.</p>
                 </div>
 
                 <div class="service-card">
                     <span class="service-icon">📊</span>
                     <h3>Data Visualization</h3>
-                    <p>Clean, interactive dashboards with geographic mapping, real-time insights, and actionable analytics tailored for financial institutions to make informed decisions.</p>
+                    <p>Clean, interactive dashboards with geographic mapping, real-time insights, and actionable analytics tailored for financial institutions to make informed lending decisions.</p>
                 </div>
 
                 <div class="service-card">
                     <span class="service-icon">🔄</span>
                     <h3>Continuous Monitoring</h3>
-                    <p>Regular on-site visits for asset updates, health checks, valuation adjustments, and real-time tracking ensuring data accuracy throughout the financing lifecycle.</p>
+                    <p>Regular on-site visits for asset updates, health checks, valuation adjustments, and real-time tracking ensuring data accuracy throughout the entire financing lifecycle.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="process" class="process-flow">
+    <section id="flowchart" class="flowchart-section">
         <div class="container">
-            <h2 class="section-title">Our Process</h2>
-            <p class="section-subtitle">From client onboarding to actionable insights</p>
+            <h2 class="section-title">The CERES Workflow</h2>
+            <p class="section-subtitle">A visual journey from client onboarding to actionable intelligence</p>
+        </div>
+        
+        <div class="flowchart-container">
+            <!-- Row 1: Client Inputs -->
+            <div class="flow-row">
+                <div class="flow-box">
+                    <span class="flow-box-icon">🏦</span>
+                    <h3>Financial Institutions</h3>
+                    <p>Banks, SACCOs, microfinance, insurance companies register projects</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">📋</span>
+                    <h3>Project Specs</h3>
+                    <p>Loan requirements, insurance criteria, risk parameters, asset valuations</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">🎯</span>
+                    <h3>CERES HQ</h3>
+                    <p>Project intake, specification analysis, team assignment</p>
+                </div>
+            </div>
+
+            <!-- Center: Data Collection -->
+            <div class="flow-center">
+                <div class="flow-center-box">
+                    <h3>📡 Field Data Collection</h3>
+                    <p>Our teams deploy to collect comprehensive farmer & livestock data</p>
+                </div>
+            </div>
+
+            <!-- Row 2: Data Gathering -->
+            <div class="flow-row">
+                <div class="flow-box">
+                    <span class="flow-box-icon">👤</span>
+                    <h3>KYC Collection</h3>
+                    <p>Bio-data, financial statements, M-Pesa, bank records, IDs, CRB status</p>
+                </div>
+                <span class="flow-arrow">+</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">🐮</span>
+                    <h3>KYL Collection</h3>
+                    <p>Livestock ID tagging, health samples, lab tests, WHIS disease data</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">🔬</span>
+                    <h3>Lab Analysis</h3>
+                    <p>Health status, disease susceptibility, risk predictions</p>
+                </div>
+            </div>
+
+            <!-- Center: Processing -->
+            <div class="flow-center">
+                <div class="flow-center-box">
+                    <h3>🤖 Data Analytics Engine</h3>
+                    <p>AI-powered profiling, risk assessment & valuation matching</p>
+                </div>
+            </div>
+
+            <!-- Row 3: Analysis & Output -->
+            <div class="flow-row">
+                <div class="flow-box">
+                    <span class="flow-box-icon">👥🐄</span>
+                    <h3>Profile Building</h3>
+                    <p>Combine farmer + livestock data into comprehensive profiles</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">🎲</span>
+                    <h3>Risk Matching</h3>
+                    <p>"Thin the herd" - match profiles to client requirements</p>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-box">
+                    <span class="flow-box-icon">📈</span>
+                    <h3>Client Dashboard</h3>
+                    <p>Interactive visualizations, maps, actionable insights</p>
+                </div>
+            </div>
+
+            <!-- Final: Monitoring -->
+            <div class="flow-center">
+                <div class="flow-center-box">
+                    <h3>🔄 Continuous Monitoring</h3>
+                    <p>Regular visits, updates, real-time tracking with unique livestock IDs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="value" class="value-section">
+        <div class="container">
+            <h2 class="section-title">Our Unique Value</h2>
+            <p class="section-subtitle">Why financial institutions choose CERES for livestock finance analytics</p>
             
-            <div class="flow-diagram">
-                <div class="flow-step">
-                    <div class="flow-number">1</div>
-                    <div class="flow-content">
-                        <h3>Client Registration</h3>
-                        <p>Financial institutions, banks, SACCOs, microfinance, and insurance companies register their projects with specific requirements for loans, insurance, or risk assessments.</p>
-                    </div>
+            <div class="value-cards">
+                <div class="value-card">
+                    <div class="value-icon">🔧</div>
+                    <h3>Tech Infrastructure Ready</h3>
+                    <p>Complete technology stack deployed and operational—mobile platforms, analytics systems, secure databases, and IoT tracking already in place.</p>
                 </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">2</div>
-                    <div class="flow-content">
-                        <h3>Project Specification</h3>
-                        <p>We collect detailed specifications including client financial status, stability metrics, CRB requirements, debt assessment criteria, and desired asset valuations.</p>
-                    </div>
+                <div class="value-card">
+                    <div class="value-icon">👨‍🌾</div>
+                    <h3>Field Network Established</h3>
+                    <p>Trained field staff, veterinary partnerships, laboratory facilities, and farmer relationships ready to deploy immediately.</p>
                 </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">3</div>
-                    <div class="flow-content">
-                        <h3>KYC Data Collection</h3>
-                        <p>Our field staff collect comprehensive farmer bio-data, financial statements, M-Pesa and banking records, income status, identification, and CRB information.</p>
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">4</div>
-                    <div class="flow-content">
-                        <h3>KYL & Health Assessment</h3>
-                        <p>We collect livestock data with unique ID tagging, conduct lab testing for health status, analyze disease susceptibility using WHIS database, and create detailed livestock profiles.</p>
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">5</div>
-                    <div class="flow-content">
-                        <h3>Data Analysis & Profiling</h3>
-                        <p>Combine farmer and livestock profiles, apply client criteria to thin the herd, perform risk assessments, and match qualified farmers with asset valuation requirements.</p>
-                    </div>
-                </div>
-
-                <div class="flow-step">
-                    <div class="flow-number">6</div>
-                    <div class="flow-content">
-                        <h3>Dashboard & Insights</h3>
-                        <p>Deliver interactive visualizations with geographic mapping, actionable insights, and comprehensive reporting enabling clients to make data-driven financing decisions.</p>
-                    </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>360° Perspective</h3>
+                    <p>Unique multidimensional view spanning farmers, livestock, labs, markets, and financial institutions—insights no one else can provide.</p>
                 </div>
             </div>
         </div>
@@ -607,47 +905,62 @@
 
     <section id="technology" class="tech-section">
         <div class="container">
-            <h2 class="section-title">Our Technology Edge</h2>
-            <p class="section-subtitle">Built on robust infrastructure with field expertise</p>
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-subtitle">Built on enterprise-grade infrastructure with field-proven tools</p>
             
-            <div class="tech-icons">
+            <div class="tech-grid">
                 <div class="tech-item">
                     <span class="tech-item-icon">🔬</span>
-                    <p>Lab Integration</p>
+                    <h4>Lab Integration</h4>
+                    <p>Direct partnerships with certified veterinary laboratories</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-item-icon">🗺️</span>
-                    <p>GIS Mapping</p>
+                    <h4>GIS Mapping</h4>
+                    <p>Geographic visualization and spatial analytics</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-item-icon">📱</span>
-                    <p>Mobile Platform</p>
+                    <h4>Mobile Platform</h4>
+                    <p>Field data collection app for real-time updates</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-item-icon">🔐</span>
-                    <p>Secure Database</p>
+                    <h4>Secure Database</h4>
+                    <p>Enterprise-grade data security and encryption</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-item-icon">📡</span>
-                    <p>IoT Tracking</p>
+                    <h4>IoT Tracking</h4>
+                    <p>Unique livestock ID tags for continuous monitoring</p>
                 </div>
                 <div class="tech-item">
                     <span class="tech-item-icon">🤖</span>
-                    <p>AI Analytics</p>
+                    <h4>AI Analytics</h4>
+                    <p>Machine learning for risk prediction and valuation</p>
                 </div>
-            </div>
-
-            <div style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
-                <p style="font-size: 18px; line-height: 1.8;">We have the complete technology infrastructure in place—from mobile data collection platforms to advanced analytics systems. Combined with our network of field staff, veterinary partnerships, and laboratory facilities, we uniquely bridge the gap between financial institutions and farmers. Our multidimensional perspective across the entire livestock value chain delivers data insights no one else can provide.</p>
+                <div class="tech-item">
+                    <span class="tech-item-icon">🏥</span>
+                    <h4>WHIS Database</h4>
+                    <p>Animal illness tracking and disease prediction</p>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-item-icon">📊</span>
+                    <h4>Data Visualization</h4>
+                    <p>Interactive dashboards and reporting tools</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <div class="container" style="text-align: center;">
-            <h2 class="section-title">Ready to Transform Agricultural Finance?</h2>
-            <p class="section-subtitle">Join the institutions leveraging data to make smarter financing decisions</p>
-            <a href="mailto:info@cereshq.com" class="cta-button">Contact Us Today</a>
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Agricultural Finance?</h2>
+            <p>Join the institutions leveraging comprehensive livestock data analytics to make smarter, faster financing decisions with complete risk visibility.</p>
+            <div class="cta-group" style="justify-content: center;">
+                <a href="mailto:info@cereshq.com" class="cta-button">Contact Us Today</a>
+                <a href="#flowchart" class="cta-secondary" style="border-color: rgba(255,255,255,0.5); color: white;">See Our Process</a>
+            </div>
         </div>
     </section>
 
@@ -656,26 +969,43 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>About CERES</h3>
-                    <p>A comprehensive data analytics system bridging financial institutions with livestock farmers through actionable insights and risk assessment.</p>
+                    <p>A comprehensive data analytics system bridging financial institutions with livestock farmers through actionable insights, risk assessment, and continuous asset monitoring across the entire agricultural value chain.</p>
                 </div>
                 <div class="footer-section">
-                    <h3>Services</h3>
-                    <p>KYC Data Collection<br>
-                    Livestock Profiling<br>
-                    Risk Assessment<br>
-                    Asset Valuation<br>
-                    Data Analytics</p>
+                    <h3>Core Services</h3>
+                    <p>
+                        • KYC Data Collection<br>
+                        • KYL - Know Your Livestock<br>
+                        • Risk Assessment & Analysis<br>
+                        • Asset Valuation<br>
+                        • Data Visualization<br>
+                        • Continuous Monitoring
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>For Institutions</h3>
+                    <p>
+                        Banks<br>
+                        SACCOs<br>
+                        Microfinance Organizations<br>
+                        Insurance Companies<br>
+                        Agricultural Lenders
+                    </p>
                 </div>
                 <div class="footer-section">
                     <h3>Contact</h3>
-                    <p>Email: info@cereshq.com<br>
-                    Phone: +254 XXX XXX XXX<br>
-                    Location: Nairobi, Kenya</p>
+                    <p>
+                        Email: info@cereshq.com<br>
+                        Phone: +254 757 432 966<br>
+                        Location: Nairobi, Kenya<br><br>
+                        <strong>Get in touch to learn how CERES can transform your livestock financing operations.</strong>
+                    </p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>A project by <strong>Solv Labs Systems (SLS)</strong> | CEO: Nevill Muiruri</p>
-                <p style="margin-top: 10px; opacity: 0.7;">© 2025 CERES. All rights reserved.</p>
+                <p style="font-size: 18px; margin-bottom: 15px;">A project by <strong>Solv Labs Systems (SLS)</strong></p>
+                <p style="margin-bottom: 20px;">CEO: Nevill Muiruri</p>
+                <p style="opacity: 0.6;">© 2025 CERES. All rights reserved.</p>
             </div>
         </div>
     </footer>
